@@ -19,26 +19,34 @@
  * Check your answer:  pnpm learn   or   pnpm test process-once
  * Stuck? Open HINTS.md in this folder, one hint at a time.
  */
+// An event: an id plus a payload. T is the payload's type, chosen when you create the processor
 export interface Event<T> {
   id: string;
   payload: T;
 }
 
 export class OnceProcessor<T> {
+  // Notebook: event id -> the Promise of that event's run
   private readonly runs = new Map<string, Promise<string>>();
 
+  // handler does the real work: takes an event, returns a Promise of text
   constructor(private readonly handler: (event: Event<T>) => Promise<string>) {}
 
   process(_event: Event<T>): Promise<string> {
+    // 1. Seen this id before? Return the same Promise, so the handler never runs twice
     const savedRun = this.runs.get(_event.id);
-        if (savedRun) return savedRun;
+    if (savedRun) return savedRun;
 
-        const run = this.handler(_event);
-        this.runs.set(_event.id, run);
+    // 2. Not seen: start the work. We get a pending Promise straight away
+    const run = this.handler(_event);
 
-        return run.catch(error => {
-          this.runs.delete(_event.id);
-          throw error;
-        });
+    // 3. Write it down immediately, so a second call arriving now finds it and waits
+    this.runs.set(_event.id, run);
+
+    // 4. If it fails, erase the id so it can be retried, and re-throw so the caller knows
+    return run.catch((error) => {
+      this.runs.delete(_event.id);
+      throw error;
+    });
   }
 }
