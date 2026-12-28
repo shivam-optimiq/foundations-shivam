@@ -1,0 +1,112 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "942c84d7-a0e9-4f9e-a7ed-6ad46b42eef4",
+  "prevIds": [
+    "20da5e36-ea9c-444c-813b-c7ce8f55f4dd"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "processed_events"
+      ],
+      "writes": [
+        "s|tbl|public.processed_events",
+        "n|tbl|public.processed_events",
+        "e|tbl|public.processed_events",
+        "n|rel|public.processed_events",
+        "n|type|public.processed_events",
+        "n|rel|public.processed_events_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "appointments",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.appointments.created_at.type",
+        "s|colprop|public.appointments.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.appointments",
+        "n|sch|public",
+        "n|col|public.appointments.created_at"
+      ],
+      "sqlHash": "fe8c25afacaba1b6"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "processed_events",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "processed_events",
+        "name": "event_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "processed_events",
+        "name": "processed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "processed_events",
+        "name": "processed_events_pkey",
+        "columns": [
+          "event_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"appointments\",\"created_at\"]",
+      "set": {
+        "type": "timestamp(3) with time zone"
+      }
+    }
+  ]
+}

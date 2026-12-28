@@ -19,5 +19,8 @@
     "weeks",
     "scripts",
     "vitest.config.ts"
+  ],
+  "exclude": [
+    "weeks/03-nestjs/project"
   ]
 }
